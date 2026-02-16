@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Critical CSS Rendering Bug Fix | Chromium Production Issue</title>
+    <meta name="description" content="Detailed breakdown of identifying and fixing a critical CSS rendering bug in Official Google Chromium 127.0.6489.0 that broke Google Sign-in on Android browsers">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particle-background">
+        <canvas id="particles"></canvas>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Critical CSS Rendering Bug Fix</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Critical Production Issue Resolution
+                </p>
+                <p class="hero-description">
+                    Identified and resolved a critical rendering bug in Official Google Chromium 127.0.6489.0 that broke Google Sign-in
+                    pages on all Android browsers, affecting thousands of users.
+                </p>
+                <div class="hero-badges">
+                    <span class="badge">🐛 Critical Bug</span>
+                    <span class="badge">🔍 Root Cause Analysis</span>
+                    <span class="badge">✅ Production Fix</span>
+                    <span class="badge">🎉 Team Recognition</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <p>Scroll to explore</p>
+        </div>
+    </section>
+
+    <!-- Bug Fix Details Section -->
+    <section class="section bug-fix-section" id="bug-fix">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Critical Fix</span>
+                <h2>The Problem</h2>
+                <p class="section-description">
+                    Google Sign-in pages were completely broken on Android browsers running Official Google Chromium 127.0.6489.0
+                </p>
+            </div>
+
+            <div class="bug-fix-content">
+                <!-- Problem Statement -->
+                <div class="bug-card fade-up" style="--delay: 0s;">
+                    <div class="bug-card-header">
+                        <span class="bug-icon">⚠️</span>
+                        <h3>The Problem</h3>
+                    </div>
+                    <p>
+                        In Official Google Chromium version <strong>127.0.6489.0</strong>, Google Sign-in pages were completely broken on Android browsers.
+                        The UI was rendering incorrectly, making it impossible for users to authenticate with Google services.
+                    </p>
+                    <div class="impact-stats">
+                        <div class="stat">
+                            <span class="stat-value">60%</span>
+                            <span class="stat-label">Stylesheet Disabled</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">100%</span>
+                            <span class="stat-label">Google Services Broken</span>
+                        </div>
+                    </div>
+                    <div class="chromium-link">
+                        <a href="https://groups.google.com/a/chromium.org/g/chromium-dev/c/8ORo-7riJyk/m/V0DTkM3RAwAJ" target="_blank" class="proof-link">
+                            📄 View Official Chromium Discussion
+                            <span class="arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Root Cause -->
+                <div class="bug-card fade-up" style="--delay: 0.1s;">
+                    <div class="bug-card-header">
+                        <span class="bug-icon">🔍</span>
+                        <h3>Root Cause Analysis</h3>
+                    </div>
+                    <p class="technical-detail">
+                        After deep investigation into the Chromium rendering engine, I discovered the root cause:
+                    </p>
+                    <div class="code-snippet">
+                        <div class="code-header">
+                            <span class="code-file">CSS Ruleset Handling in Chromium</span>
+                            <span class="code-lang">C++</span>
+                        </div>
+                        <div class="code-content">
+                            <span class="code-comment">// ❌ PROBLEM: Passing CSS ruleset by value (creates a copy)</span>
+                            <span class="code-keyword">void</span> <span class="code-function">ApplyCSS</span>(CSSRuleset ruleset) {
+                                <span class="code-comment">// ruleset is a COPY of the original</span>
+                                <span class="code-comment">// Only has initial CSS values from page load</span>
+                                <span class="code-comment">// Dynamic style changes are NOT reflected ❌</span>
+                            }
+
+                            <span class="code-comment">// ✅ SOLUTION: Passing CSS ruleset by reference (uses original)</span>
+                            <span class="code-keyword">void</span> <span class="code-function">ApplyCSS</span>(CSSRuleset&amp; ruleset) {
+                                <span class="code-comment">// ruleset is a REFERENCE to the original</span>
+                                <span class="code-comment">// Always has the latest CSS values</span>
+                                <span class="code-comment">// Dynamic style changes work perfectly ✅</span>
+                            }
+                        </div>
+                    </div>
+                    <p class="key-insight">
+                        <strong>The Issue:</strong> In C++, passing by value creates a copy of the data. The Chromium rendering engine was receiving a <em>snapshot</em> of CSS rules from page load, not a live reference. When Google Sign-in dynamically updated styles (for animations, form validation, etc.), those changes were invisible to the renderer.
+                    </p>
+                    <p class="key-insight">
+                        <strong>The Fix:</strong> By changing the parameter from <code>CSSRuleset ruleset</code> to <code>CSSRuleset&amp; ruleset</code> (adding the <code>&amp;</code> symbol), the renderer now receives a reference to the actual CSS data. This allows it to see all dynamic updates in real-time, fixing the broken UI.
+                    </p>
+                </div>
+
+                <!-- Visual Proof -->
+                <div class="bug-card fade-up full-width" style="--delay: 0.2s;">
+                    <div class="bug-card-header">
+                        <span class="bug-icon">📸</span>
+                        <h3>Before & After</h3>
+                    </div>
+                    <div class="comparison-container">
+                        <div class="comparison-wrapper">
+                            <div class="comparison-image before">
+                                <img src="pictures/image0.jpg" alt="Broken Google Sign-in UI">
+                                <span class="comparison-label broken">❌ Before Fix</span>
+                            </div>
+                            <div class="comparison-divider"></div>
+                            <div class="comparison-image after">
+                                <img src="pictures/Screenshot_20260216_121631_WootzApp.jpg" alt="Fixed Google Sign-in UI">
+                                <span class="comparison-label fixed">✅ After Fix</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Recognition -->
+                <div class="bug-card fade-up full-width" style="--delay: 0.3s;">
+                    <div class="bug-card-header">
+                        <span class="bug-icon">🎉</span>
+                        <h3>Team Recognition</h3>
+                    </div>
+                    <p>
+                        The fix was crucial for the product launch and received appreciation from the team:
+                    </p>
+                    <div class="recognition-grid">
+                        <div class="recognition-card">
+                            <img src="pictures/image-3.png" alt="Team appreciation message 1">
+                        </div>
+                        <div class="recognition-card">
+                            <img src="pictures/image-4.png" alt="Team appreciation message 2">
+                        </div>
+                        <div class="recognition-card">
+                            <img src="pictures/image-5.png" alt="Team appreciation message 3">
+                        </div>
+                    </div>
+                    <div class="recognition-quote">
+                        <p>"🔥🔥🔥 amazing @Kritagya Khanna @aaditesh_kadu 🔥"</p>
+                        <p>"Good work @aaditesh_kadu @Kritagya Khanna"</p>
+                        <p class="quote-author">- Sagar Jha (Senior Developer) & Balram Pandey (Manager)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-card fade-up">
+                <h2>Explore More Projects</h2>
+                <p>Check out other Chromium development work and enterprise security implementations</p>
+                <a href="index.html" class="cta-button">
+                    <span class="arrow-left">←</span>
+                    Back to Portfolio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 Aaditesh Kadu. All rights reserved.</p>
+                <p class="footer-subtitle">Chromium Developer | Enterprise Browser Security Specialist</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
