@@ -117,10 +117,7 @@
                         </div>
                     </div>
                     <p class="key-insight">
-                        <strong>The Issue:</strong> In C++, passing by value creates a copy of the data. The Chromium rendering engine was receiving a <em>snapshot</em> of CSS rules from page load, not a live reference. When Google Sign-in dynamically updated styles (for animations, form validation, etc.), those changes were invisible to the renderer.
-                    </p>
-                    <p class="key-insight">
-                        <strong>The Fix:</strong> By changing the parameter from <code>CSSRuleset ruleset</code> to <code>CSSRuleset&amp; ruleset</code> (adding the <code>&amp;</code> symbol), the renderer now receives a reference to the actual CSS data. This allows it to see all dynamic updates in real-time, fixing the broken UI.
+                        <strong>The Issue:</strong> In C++, passing by value creates a copy of the data. The Official Google Chromium rendering engine was receiving a <em>snapshot</em> of CSS rules from page load, not a live reference. When Google Sign-in dynamically updated styles (for animations, form validation, etc.), those changes were invisible to the renderer.
                     </p>
                 </div>
 
